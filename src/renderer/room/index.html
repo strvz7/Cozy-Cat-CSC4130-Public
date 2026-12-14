@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=960, initial-scale=1.0" />
+  <title>Cozy Cat</title>
+  <link rel="stylesheet" href="../../../node_modules/@fontsource/pixelify-sans/400.css" />
+  <link rel="stylesheet" href="../../../node_modules/@fontsource/pixelify-sans/500.css" />
+  <link rel="stylesheet" href="../../../node_modules/@fontsource/pixelify-sans/700.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-window">
+    <!-- Title Bar -->
+    <header id="title-bar" class="title-bar">
+      <div class="title-left">
+        <div class="title-text">Cozy Cat</div>
+        <span id="hud-archetype-badge" class="archetype-badge" title="Current cat form">
+          <span id="hud-archetype-label">Cozy Cat</span>
+        </span>
+        <button id="hud-archetype-pill" class="guide-hud-btn" title="Cat Variations Guide" aria-label="Cat Variations Guide">?</button>
+      </div>
+      <div class="window-controls">
+        <span id="hud-pp-delta" class="pp-delta">+1 pp</span>
+        <button id="btn-shop-hud" class="pp-hud-btn" title="Open Cozy Shop">
+          <span id="shop-notify-dot" class="shop-notify-dot hidden"></span>
+          <img class="pp-shop-icon" src="../../../assets/figma/ic_shop.png" alt="Shop" />
+          <span class="pp-shop-label">Shop</span>
+          <span class="pp-hud-divider"></span>
+          <img class="pp-coin-icon" src="../../../assets/figma/ic_paw_point.png" alt="pp" />
+          <span id="hud-pp-count">0</span>
+          <span class="pp-unit">pp</span>
+        </button>
+        <button id="btn-minimize-app" class="win-ctrl-btn" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <rect x="2" y="9" width="8" height="2" fill="currentColor" />
+          </svg>
+        </button>
+        <button id="btn-maximize-app" class="win-ctrl-btn" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2 2h8v8H2V2zm2 2v4h4V4H4z" fill="currentColor" />
+          </svg>
+        </button>
+        <button id="btn-close-app" class="win-ctrl-btn win-ctrl-close" title="Close Room" aria-label="Close Room">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="title-line"></div>
+
+    <!-- Stat Bar -->
+    <section class="stat-bar">
+      <div id="stat-item-hunger" class="stat-item" title="Hunger: Feed or give fish snacks">
+        <img class="stat-icon-fish" src="../../../assets/figma/ic_fish.png" alt="Hunger" />
+        <div class="stat-meta">
+          <div class="stat-label">HUNGER</div>
+          <div class="stat-row">
+            <div class="stat-track">
+              <div id="bar-hunger" class="stat-fill stat-fill-hunger"></div>
+              <div class="stat-ticks"></div>
+            </div>
+            <span id="delta-hunger" class="stat-delta"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="stat-item-energy" class="stat-item" title="Energy: Sleep, take a bath, or wash paws">
+        <div class="zzz-chip">Zzz</div>
+        <div class="stat-meta">
+          <div class="stat-label">ENERGY</div>
+          <div class="stat-row">
+            <div class="stat-track">
+              <div id="bar-energy" class="stat-fill stat-fill-energy"></div>
+              <div class="stat-ticks"></div>
+            </div>
+            <span id="delta-energy" class="stat-delta"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="stat-item-mood" class="stat-item" title="Mood: Pet, play with toys, fish snack, or toilet">
+        <img class="stat-icon-heart" src="../../../assets/figma/ic_heart.png" alt="Mood" />
+        <div class="stat-meta">
+          <div class="stat-label">MOOD</div>
+          <div class="stat-row">
+            <div class="stat-track">
+              <div id="bar-mood" class="stat-fill stat-fill-mood"></div>
+              <div class="stat-ticks"></div>
+            </div>
+            <span id="delta-mood" class="stat-delta"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="stat-line"></div>
+
+    <!-- Left Rail + Main Viewport -->
+    <main class="workspace">
+      <aside id="button-rail" class="button-rail"></aside>
+
+      <section id="stage" class="stage">
+        <!-- Living Room -->
+        <div id="view-living" class="room-view">
+          <div id="living-wall" class="living-wall"></div>
+          <div id="living-floor" class="living-floor"></div>
+
+          <div class="room-window"><img src="../../../assets/figma/i_window.png" alt="" /></div>
+          <img class="prop prop-paint-sun" src="../../../assets/figma/i_paint_sun.png" alt="" />
+          <img class="prop prop-paint-hill" src="../../../assets/figma/i_paint_hill.png" alt="" />
+          <img class="prop prop-clock" src="../../../assets/figma/i_clock.png" alt="" />
+          <button id="btn-to-bathroom" class="room-arrow room-arrow-right" title="Go to Bathroom">
+            <img src="../../../assets/figma/arrow_right.png" alt="To Bathroom" />
+          </button>
+
+          <img id="living-bookshelf" class="prop prop-bookshelf" src="../../../assets/figma/i_bookshelf.png" alt="" />
+          <img id="living-fireplace" class="prop prop-fireplace" src="../../../assets/figma/i_fire_off.png" alt="" />
+          <img class="prop prop-lamp" src="../../../assets/figma/i_lamp.png" alt="" />
+          <img class="prop prop-rug" src="../../../assets/figma/i_rug_red.png" alt="" />
+          <img id="living-sofa" class="prop prop-sofa" src="../../../assets/figma/i_sofa.png" alt="" />
+          <img class="prop prop-coffeetable" src="../../../assets/figma/i_coffeetable.png" alt="" />
+          <img class="prop prop-plant" src="../../../assets/figma/i_plant.png" alt="" />
+          <img id="living-bowl" class="prop prop-bowl" src="../../../assets/figma/p4_empty.png" alt="" />
+          <img id="living-bed" class="prop prop-bed" src="../../../assets/figma/p4_bed.png" alt="" />
+
+          <!-- Cat Interactive Sprite & Action Animations -->
+          <div id="living-cat" class="cat-sprite" title="Click to Pet Cozy Cat"></div>
+          <div id="living-sparkle" class="cat-sparkle hidden"></div>
+          <img id="living-reaction-bubble" class="reaction-bubble hidden" alt="" />
+          <div id="living-sprite-anim" class="sprite-anim hidden"></div>
+          <img id="living-action-anim" class="action-anim hidden" alt="" />
+          <div id="toy-hearts-layer" class="toy-hearts-layer"></div>
+          <img id="toy-cursor" class="toy-cursor hidden" alt="" />
+          <div id="cursor-toy-chip" class="cursor-toy-chip hidden"></div>
+        </div>
+
+        <!-- Bathroom -->
+        <div id="view-bathroom" class="room-view bathroom-view hidden">
+          <div class="bath-wall-tile"></div>
+          <button id="btn-to-living" class="room-arrow room-arrow-left" title="Back to Living Room">
+            <img src="../../../assets/figma/arrow_right.png" alt="To Living Room" />
+          </button>
+
+          <img class="prop bath-window" src="../../../assets/figma/i_window.png" alt="" />
+          <img class="prop bath-locker" src="../../../assets/figma/bath_mirror.png" alt="" />
+          <img class="prop bath-mirror" src="../../../assets/figma/bath_toilet_rolls.png" alt="" />
+          <img id="bath-rug-sink" class="prop bath-rug-sink" src="../../../assets/figma/bath_rug_sq.png" alt="" />
+          <img id="bath-cabinet" class="prop bath-cabinet" src="../../../assets/figma/bath_cabinet.png" alt="" />
+          <img id="bath-sink" class="prop bath-sink" src="../../../assets/figma/bath_sink_large.png" alt="" />
+
+          <img class="prop bath-rolls" src="../../../assets/figma/bath_mirror_tile.png" alt="" />
+          <img class="prop bath-tp-holder" src="../../../assets/figma/bath_soap.png" alt="" />
+          <img id="bath-toilet" class="prop bath-toilet" src="../../../assets/figma/bath_toilet_icon.png" alt="" />
+
+          <img class="prop bath-towel-wall" src="../../../assets/figma/bath_shower_head.png" alt="" />
+          <img class="prop bath-rug-tub" src="../../../assets/figma/bath_curtain_rod.png" alt="" />
+          <img id="bath-tub" class="prop bath-tub" src="../../../assets/figma/bath_rug_wide.png" alt="" />
+          <img id="bath-curtain" class="prop bath-curtain" src="../../../assets/figma/bath_curtain.png" alt="" />
+          <img class="prop bath-plant" src="../../../assets/figma/i_plant.png" alt="" />
+
+          <div id="bath-cat" class="cat-sprite cat-sprite-bath" title="Click to Pet Cozy Cat"></div>
+          <img id="bath-action-anim" class="action-anim hidden" alt="" />
+          <div id="bath-fx-layer" class="toy-hearts-layer"></div>
+        </div>
+
+        <!-- Inventory / Customize Mode -->
+        <div id="view-build" class="build-view hidden">
+          <div class="build-toolbar">
+            <div class="build-title">Inventory</div>
+            <div class="build-tabs">
+              <button class="pixel-btn build-tab" data-tab="toys">Toys</button>
+              <button class="pixel-btn build-tab active" data-tab="furniture">Furniture</button>
+              <button class="pixel-btn build-tab" data-tab="walls">Walls</button>
+              <button class="pixel-btn build-tab" data-tab="floors">Floors</button>
+            </div>
+            <div class="build-toolbar-actions">
+              <button id="btn-open-shop-build" class="pixel-btn pixel-btn-cream build-shop-btn" title="Open Cozy Shop">
+                <img src="../../../assets/figma/ic_shop.png" alt="" />
+                <span>Shop</span>
+              </button>
+              <button id="btn-build-done" class="pixel-btn pixel-btn-amber">Done</button>
+            </div>
+          </div>
+
+          <div class="build-content">
+            <div class="build-left">
+              <div class="preview-frame">
+                <div id="build-preview-room" class="build-preview-room"></div>
+              </div>
+              <div class="preview-caption" id="build-preview-caption">Furniture Selected</div>
+              <div class="preview-summary" id="build-preview-summary">Original furnitures</div>
+            </div>
+            <div class="material-picker" id="material-picker"></div>
+          </div>
+        </div>
+
+        <!-- Hover Tooltip -->
+        <div id="rail-tooltip" class="rail-tooltip hidden">
+          <div id="rail-tooltip-title" class="rail-tooltip-title"></div>
+          <div id="rail-tooltip-desc" class="rail-tooltip-desc"></div>
+        </div>
+
+        <!-- Play Button Hover Toy Switcher -->
+        <div id="toy-quick-menu" class="toy-quick-menu hidden"></div>
+
+        <!-- Status Toast Banner -->
+        <div id="status-banner" class="status-banner hidden">
+          <span id="status-banner-text"></span>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal-scrim hidden">
+          <div class="settings-dialog">
+            <div class="dialog-title">Settings</div>
+            <div class="dialog-body">
+              <div class="section-heading">SOUND</div>
+
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <div class="setting-name">Sound effects</div>
+                </div>
+                <div class="slider-wrap">
+                  <input id="slider-sfx" type="range" min="0" max="100" value="50" class="pixel-slider" />
+                  <span id="val-sfx" class="slider-val">50%</span>
+                </div>
+              </div>
+
+              <div class="setting-row setting-divider">
+                <div class="setting-copy">
+                  <div class="setting-name">Background music</div>
+                  <div class="setting-desc">Soft tunes while the room is open.</div>
+                </div>
+                <div class="slider-wrap">
+                  <input id="slider-bgm" type="range" min="0" max="100" value="50" class="pixel-slider" />
+                  <span id="val-bgm" class="slider-val">50%</span>
+                </div>
+              </div>
+
+              <div class="section-heading">DESKTOP COMPANION</div>
+
+              <div class="setting-row setting-divider">
+                <div class="setting-copy">
+                  <div class="setting-name">Show cat on desktop</div>
+                  <div class="setting-desc">If toggle ticks “On”, closing this window keeps your cat visible on the desktop.</div>
+                </div>
+                <div class="desktop-toggle-group">
+                  <button id="btn-send-desktop-now" class="pixel-btn pixel-btn-sm">Send cat to desktop now</button>
+                  <button id="toggle-desktop" class="toggle-chip on">✓ ON</button>
+                </div>
+              </div>
+
+              <div class="setting-row setting-divider">
+                <div class="setting-copy">
+                  <div class="setting-name">Automatically Open Cozy Cat when System starts</div>
+                  <div class="setting-desc">Start Cozy Cat when you turn on the laptop.</div>
+                </div>
+                <button id="toggle-startup" class="toggle-chip off">OFF</button>
+              </div>
+
+              <div class="dialog-actions">
+                <button id="btn-settings-cancel" class="pixel-btn pixel-btn-cream">Cancel</button>
+                <div class="dialog-actions-group">
+                  <button id="btn-settings-undo" class="pixel-btn pixel-btn-cream" title="Revert unsaved edits inside Settings">↩ Undo</button>
+                  <button id="btn-settings-default" class="pixel-btn pixel-btn-brown">Set to Default</button>
+                </div>
+                <button id="btn-settings-save" class="pixel-btn pixel-btn-amber">Save Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Modal -->
+        <div id="shop-modal" class="modal-scrim hidden">
+          <div class="shop-dialog">
+            <div class="dialog-title shop-dialog-title">
+              <div class="shop-title-left">
+                <img src="../../../assets/figma/ic_shop.png" alt="" />
+                <span>Cozy Shop</span>
+              </div>
+              <div class="shop-title-right">
+                <div class="shop-balance-pill">
+                  <img src="../../../assets/figma/ic_paw_point.png" alt="pp" />
+                  <span id="shop-pp-count">0</span>
+                  <span>pp</span>
+                </div>
+                <button id="btn-shop-close" class="pixel-btn pixel-btn-sm pixel-btn-cream">Close</button>
+              </div>
+            </div>
+            <div class="shop-body">
+              <div class="shop-tabs">
+                <button class="pixel-btn pixel-btn-sm shop-tab active" data-shop-tab="all">All</button>
+                <button class="pixel-btn pixel-btn-sm shop-tab" data-shop-tab="toys">Toys</button>
+                <button class="pixel-btn pixel-btn-sm shop-tab" data-shop-tab="furniture">Furniture</button>
+                <button class="pixel-btn pixel-btn-sm shop-tab" data-shop-tab="walls">Walls</button>
+                <button class="pixel-btn pixel-btn-sm shop-tab" data-shop-tab="floors">Floors</button>
+              </div>
+              <div id="shop-hint-text" class="shop-hint">Care for Cozy Cat as stats naturally decay over time to earn Paw Points (pp).</div>
+              <div id="shop-grid" class="shop-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Cat Variations Guide Modal -->
+        <div id="archetype-guide-modal" class="modal-scrim hidden">
+          <div class="guide-dialog">
+            <div class="dialog-title shop-dialog-title">
+              <span>Cat Variations Guide</span>
+              <button id="btn-guide-close" class="pixel-btn pixel-btn-sm pixel-btn-cream">Close</button>
+            </div>
+            <div class="guide-body">
+              <div id="guide-grid" class="guide-grid"></div>
+              <div class="guide-footer">
+                Tip: Regular <strong>Feed / Sleep / Pet</strong> brings any variation back to <strong>Cozy Cat</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- First-Launch Onboarding -->
+        <div id="room-onboarding-tip" class="onboarding-card hidden">
+          <div class="onboarding-top">
+            <span id="onboarding-step" class="onboarding-step">1 / 3</span>
+            <button id="btn-onboarding-skip" class="onboarding-skip">Skip</button>
+          </div>
+          <div id="onboarding-text" class="onboarding-text"></div>
+          <div class="onboarding-actions">
+            <button id="btn-onboarding-next" class="pixel-btn pixel-btn-sm pixel-btn-amber">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="room.js"></script>
+</body>
+</html>
